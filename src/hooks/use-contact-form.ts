@@ -20,13 +20,17 @@ function getDefaultValues(): ContactFormData {
     email: '',
     websiteUrl: '',
     serviceRequired: 'shopify-development',
-    monthlyBudget: '10K_TO_25K',
-    currentStage: 'SCALING_EXISTING_BRAND',
     message: '',
     company: '',
     formLoadedAt: Date.now(),
     captchaToken: '',
   };
+}
+
+function normalizeUrlInput(raw?: string): string {
+  const trimmed = (raw || '').trim();
+  if (!trimmed) return '';
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
 }
 
 export function useContactForm() {
@@ -68,14 +72,14 @@ export function useContactForm() {
         form.reset(getDefaultValues());
         addToast({
           type: 'success',
-          title: 'Audit Request Received',
+          title: 'Audit request received',
           description: data.message,
         });
       },
       onError: (errMsg) => {
         addToast({
           type: 'error',
-          title: 'Submission Issue',
+          title: 'Unable to send request',
           description: errMsg,
         });
       },
@@ -83,8 +87,12 @@ export function useContactForm() {
   );
 
   const onSubmit = form.handleSubmit(async (data) => {
-    submittedForm.current = data;
-    await mutate(data);
+    const normalized: ContactFormData = {
+      ...data,
+      websiteUrl: normalizeUrlInput(data.websiteUrl),
+    };
+    submittedForm.current = normalized;
+    await mutate(normalized);
   });
 
   return {

@@ -54,7 +54,7 @@ export function Turnstile({ onVerify, onExpire }: TurnstileProps) {
           widgetId.current = null;
           onExpire();
         },
-        theme: 'dark',
+        theme: 'light',
         size: 'flexible',
       });
     };

@@ -33,27 +33,29 @@ function ToastViewport({
 }) {
   return (
     <div
-      className="fixed bottom-6 right-6 z-50 flex flex-col gap-3 max-w-md w-full pointer-events-none"
+      className="pointer-events-none fixed bottom-24 right-6 z-50 flex w-full max-w-md flex-col gap-3 md:bottom-6"
       aria-live="polite"
       aria-atomic="false"
     >
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className="pointer-events-auto flex items-start gap-3 p-4 rounded-xl bg-navy-900 border border-pink-400/30 shadow-card-glow text-white animate-fade-in-up"
+          className="pointer-events-auto flex items-start gap-3 rounded-card border border-line bg-bg p-4 text-ink-900 shadow-card-hover"
         >
           {toast.type === 'success' && (
-            <CheckCircle2 className="w-5 h-5 text-pink-200 shrink-0 mt-0.5" />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden="true" />
           )}
           {toast.type === 'error' && (
-            <AlertCircle className="w-5 h-5 text-rose-300 shrink-0 mt-0.5" />
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-error" aria-hidden="true" />
           )}
-          {toast.type === 'info' && <Info className="w-5 h-5 text-pink-200 shrink-0 mt-0.5" />}
+          {toast.type === 'info' && (
+            <Info className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+          )}
 
-          <div className="flex-1 min-w-0">
-            <h4 className="text-sm font-semibold text-white leading-tight">{toast.title}</h4>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold leading-tight text-ink-900">{toast.title}</p>
             {toast.description && (
-              <p className="text-xs text-slate-300 mt-1 leading-relaxed">{toast.description}</p>
+              <p className="mt-1 text-sm leading-relaxed text-ink-600">{toast.description}</p>
             )}
           </div>
 
@@ -61,9 +63,9 @@ function ToastViewport({
             type="button"
             onClick={() => onDismiss(toast.id)}
             aria-label="Dismiss notification"
-            className="text-slate-400 hover:text-white p-0.5 rounded transition-colors"
+            className="rounded p-1 text-ink-500 transition-colors hover:text-ink-900"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       ))}

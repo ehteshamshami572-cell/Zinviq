@@ -7,7 +7,7 @@ export function CookieSettingsButton() {
     <button
       type="button"
       onClick={openCookieSettings}
-      className="hover:text-slate-300 focus-visible:outline-none focus-visible:underline"
+      className="rounded-control text-sm text-on-dark-body underline-offset-4 transition-colors hover:text-on-dark-heading hover:underline"
     >
       Cookie settings
     </button>

@@ -1,133 +1,109 @@
-import type { Config } from "tailwindcss";
+import type { Config } from 'tailwindcss';
 
 /**
- * Zinviq design system — "Midnight Signal"
- * Navy foundation, white typography and hot-pink accent.
- * All colors resolve to CSS variables in src/app/globals.css.
+ * Zinviq Design System
+ * Clean enterprise Indigo (#4F46E5) & Slate palette.
+ * Spacing scale strictly follows 4, 8, 12, 16, 24, 32, 48, 64, 96, 128px.
  */
-const hsl = (variable: string) => `hsl(var(${variable}) / <alpha-value>)`;
-
 const config: Config = {
-  darkMode: ["class"],
   content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     container: {
       center: true,
-      padding: "1.5rem",
-      screens: { "2xl": "1280px" },
+      padding: {
+        DEFAULT: '24px',
+        md: '32px',
+      },
+      screens: {
+        xl: '1200px',
+      },
     },
     extend: {
       colors: {
-        border: hsl("--border"),
-        input: hsl("--input"),
-        ring: hsl("--ring"),
-        background: hsl("--background"),
-        foreground: hsl("--foreground"),
-
+        brand: {
+          50: 'var(--brand-50)',
+          100: 'var(--brand-100)',
+          500: 'var(--brand-500)',
+          600: 'var(--brand-600)',
+          700: 'var(--brand-700)',
+        },
+        ink: {
+          950: 'var(--ink-950)',
+          900: 'var(--ink-900)',
+          700: 'var(--ink-700)',
+          600: 'var(--ink-600)',
+          500: 'var(--ink-500)',
+        },
+        line: 'var(--line)',
+        bg: {
+          DEFAULT: 'var(--bg)',
+          soft: 'var(--bg-soft)',
+        },
+        'on-dark': {
+          heading: 'var(--on-dark-heading)',
+          body: 'var(--on-dark-body)',
+        },
+        success: 'var(--success)',
+        error: 'var(--error)',
+        border: 'var(--line)',
+        input: 'var(--line)',
+        ring: 'var(--brand-500)',
+        background: 'var(--bg)',
+        foreground: 'var(--ink-900)',
         primary: {
-          DEFAULT: hsl("--primary"),
-          foreground: hsl("--primary-foreground"),
+          DEFAULT: 'var(--brand-600)',
+          foreground: '#FFFFFF',
         },
         secondary: {
-          DEFAULT: hsl("--secondary"),
-          foreground: hsl("--secondary-foreground"),
+          DEFAULT: 'var(--bg-soft)',
+          foreground: 'var(--ink-900)',
         },
         destructive: {
-          DEFAULT: hsl("--destructive"),
-          foreground: hsl("--destructive-foreground"),
+          DEFAULT: 'var(--error)',
+          foreground: '#FFFFFF',
         },
         muted: {
-          DEFAULT: hsl("--muted"),
-          foreground: hsl("--muted-foreground"),
-        },
-        accent: {
-          DEFAULT: hsl("--accent"),
-          foreground: hsl("--accent-foreground"),
-        },
-        popover: {
-          DEFAULT: hsl("--popover"),
-          foreground: hsl("--popover-foreground"),
+          DEFAULT: 'var(--bg-soft)',
+          foreground: 'var(--ink-600)',
         },
         card: {
-          DEFAULT: hsl("--card"),
-          foreground: hsl("--card-foreground"),
+          DEFAULT: 'var(--bg)',
+          foreground: 'var(--ink-900)',
         },
-
-        navy: {
-          950: hsl("--navy-950"),
-          900: hsl("--navy-900"),
-          800: hsl("--navy-800"),
-          700: hsl("--navy-700"),
-          600: hsl("--navy-600"),
-        },
-        pink: {
-          100: hsl("--pink-100"),
-          200: hsl("--pink-200"),
-          300: hsl("--pink-300"),
-          400: hsl("--pink-400"),
-          500: hsl("--pink-500"),
-          600: hsl("--pink-600"),
-          700: hsl("--pink-700"),
-        },
-        brand: hsl("--pink-500"),
-        lavender: hsl("--pink-200"),
-        ink: hsl("--navy-950"),
-        footer: hsl("--navy-950"),
+      },
+      spacing: {
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '6': '24px',
+        '8': '32px',
+        '12': '48px',
+        '16': '64px',
+        '24': '96px',
+        '32': '128px',
+        'section-sm': '56px',
+        'section-md': '72px',
+        'section-lg': '96px',
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        control: '10px',
+        card: '16px',
+        lg: '16px',
+        md: '10px',
+        sm: '10px',
       },
       boxShadow: {
-        "pink-glow": "0 0 35px -5px hsl(var(--pink-500) / 0.45)",
-        "pink-glow-sm": "0 0 15px -3px hsl(var(--pink-500) / 0.4)",
-        "deep-glow": "0 0 45px -12px hsl(var(--pink-600) / 0.55)",
-        "card-glow":
-          "0 18px 45px -18px hsl(var(--navy-950) / 0.95), 0 0 30px -15px hsl(var(--pink-500) / 0.4)",
-      },
-      dropShadow: {
-        "pink-glow": "0 0 12px hsl(var(--pink-500) / 0.45)",
+        card: '0 1px 2px rgba(15, 23, 42, 0.06)',
+        'card-hover': '0 8px 24px rgba(15, 23, 42, 0.08)',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
-      },
-      keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
-        "fade-in-up": {
-          from: { opacity: "0", transform: "translateY(8px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
-        "slide-down": {
-          from: { opacity: "0", transform: "translateY(-6px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
-      },
-      animation: {
-        "accordion-down": "accordion-down 0.25s ease-out",
-        "accordion-up": "accordion-up 0.25s ease-out",
-        "fade-in-up": "fade-in-up 0.2s ease-out",
-        "slide-down": "slide-down 0.2s ease-out",
-      },
-      backgroundImage: {
-        "pink-radial":
-          "radial-gradient(circle at 50% 0%, hsl(var(--pink-500) / 0.2) 0%, hsl(var(--pink-700) / 0.08) 45%, transparent 80%)",
-        "card-gradient":
-          "linear-gradient(180deg, hsl(var(--navy-900) / 0.9) 0%, hsl(var(--navy-950) / 0.96) 100%)",
-        "signal-flow":
-          "linear-gradient(100deg, hsl(var(--pink-600)) 0%, hsl(var(--pink-500)) 55%, hsl(var(--pink-300)) 100%)",
+        heading: ['var(--font-jakarta)', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'sans-serif'],
       },
     },
   },

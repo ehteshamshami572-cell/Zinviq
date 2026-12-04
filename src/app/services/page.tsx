@@ -1,43 +1,26 @@
 import React from 'react';
-import { OG_IMAGE, SITE_URL } from '@/lib/site-config';
-import { serializeJsonLd } from '@/lib/json-ld';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Check } from 'lucide-react';
+import { OG_IMAGE, SITE_URL } from '@/lib/site-config';
+import { serializeJsonLd } from '@/lib/json-ld';
 import { SERVICES_LIST } from '@/constants/services-data';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { ArrowUpRight, Check, ShoppingBag, Globe, Search, BarChart3, Sparkles } from 'lucide-react';
-import { SpotlightCard } from '@/components/ui/spotlight-card';
 
 export const metadata: Metadata = {
-  title: 'Digital Engineering & Growth Services',
+  title: 'Services',
   description:
-    'Explore Zinviq services: custom Shopify builds, enterprise WordPress, technical SEO and paid performance marketing with clear reporting.',
-  keywords: [
-    'Shopify Development Services',
-    'WordPress Development Agency',
-    'Technical SEO Services',
-    'Performance Marketing Agency',
-    'Ecommerce Growth Services',
-    'Custom Web Architecture',
-  ],
+    'Custom Shopify builds, lean WordPress & WooCommerce sites, technical SEO, and paid ads with clear reporting.',
   alternates: {
     canonical: `${SITE_URL}/services`,
   },
   openGraph: {
-    title: 'Services & Capabilities',
+    title: 'Services | Zinviq',
     description:
-      'Custom Shopify builds, lean WordPress portals, technical SEO and paid acquisition with clear reporting.',
+      'Custom Shopify builds, WordPress portals, technical SEO, and paid acquisition with fixed-scope quotes.',
     url: `${SITE_URL}/services`,
     images: [OG_IMAGE],
   },
-};
-
-const ICONS: Record<string, React.ReactNode> = {
-  'shopify-development': <ShoppingBag className="w-6 h-6 text-pink-200" />,
-  'wordpress-development': <Globe className="w-6 h-6 text-pink-200" />,
-  'seo': <Search className="w-6 h-6 text-pink-200" />,
-  'digital-marketing': <BarChart3 className="w-6 h-6 text-pink-200" />,
 };
 
 export default function ServicesPage() {
@@ -64,138 +47,61 @@ export default function ServicesPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <div className="bg-navy-950 pt-36 pb-28 relative overflow-hidden">
-        {/* Ambient Top Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[750px] h-[450px] bg-gradient-to-b from-pink-400/15 via-pink-600/08 to-transparent blur-[130px] rounded-full"
-        />
-
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          {/* Header */}
-          <div className="max-w-3xl mb-20">
-            <Badge variant="lavender" className="mb-4">
-              Core Capabilities Directory
-            </Badge>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
-              Engineered for Revenue Velocity & Market Dominance.
-            </h1>
-            <p className="text-slate-300 mt-5 text-lg leading-relaxed">
-              We replace sluggish templates and fragmented agencies with one team covering development, technical SEO and paid acquisition.
+      <section className="bg-bg py-section-sm md:py-section-md lg:py-section-lg">
+        <div className="mx-auto max-w-[1200px] px-6 md:px-8">
+          <div className="mb-12 max-w-3xl">
+            <h1 className="font-heading text-ink-900">What we do</h1>
+            <p className="mt-6 max-w-[640px] text-[clamp(1.125rem,1.5vw,1.25rem)] leading-[1.6] text-ink-600">
+              One team for the build, the traffic, and the follow-up. Fixed scope upfront and a
+              progress update every week.
             </p>
           </div>
 
-          {/* Detailed Service Cards */}
-          <div className="space-y-12">
+          <div className="space-y-8">
             {SERVICES_LIST.map((service, index) => (
-              <SpotlightCard
+              <article
                 key={service.id}
-                className="p-8 sm:p-12 border border-white/[0.08] bg-navy-900/80 backdrop-blur-xl rounded-3xl"
+                className={`rounded-card border p-8 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover motion-reduce:hover:translate-y-0 ${
+                  index === 0 ? 'border-brand-100 bg-brand-50' : 'border-line bg-bg'
+                }`}
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                  {/* Left Column */}
-                  <div className="lg:col-span-7 space-y-6">
-                    <div className="flex items-center gap-3">
-                      <div className="p-3 rounded-2xl bg-white/[0.04] border border-white/[0.08] shadow-pink-glow">
-                        {ICONS[service.id]}
-                      </div>
-                      <Badge variant="royal" className="text-xs">
-                        {service.badge}
-                      </Badge>
-                      <span className="font-mono text-xs text-slate-500">
-                        {service.code}
-                      </span>
-                    </div>
-
-                    <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                      {service.title}
+                <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
+                  <div>
+                    <h2 className="font-heading text-2xl font-bold text-ink-900">
+                      {service.shortTitle}
                     </h2>
+                    <p className="mt-3 text-ink-600">{service.description}</p>
 
-                    <p className="text-pink-200 text-sm sm:text-base font-semibold">
-                      {service.tagline}
-                    </p>
-
-                    <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                      {service.description}
-                    </p>
-
-                    {/* Deliverables */}
-                    <div className="space-y-2.5 pt-2">
-                      <div className="text-xs font-mono font-semibold uppercase text-slate-400 tracking-wider">
-                        Core Service Scope
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        {service.deliverables.slice(0, 4).map((d) => {
-                          const deliverableTitle = typeof d === 'string' ? d : d.title;
-                          return (
-                            <div key={deliverableTitle} className="flex items-start gap-2 text-xs text-slate-200">
-                              <Check className="w-3.5 h-3.5 text-pink-200 shrink-0 mt-0.5" />
-                              <span>{deliverableTitle}</span>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div className="pt-4 flex flex-wrap gap-4 items-center">
+                    <div className="mt-6 flex flex-wrap items-center gap-4">
                       <Link href={`/services/${service.slug}`}>
-                        <Button variant="primary" size="md">
-                          Deep-Dive & Architecture Spec
-                          <ArrowUpRight className="w-4 h-4 ml-1.5" />
-                        </Button>
+                        <Button variant="primary">Learn more</Button>
                       </Link>
-                      <Link href="/contact">
-                        <Button variant="secondary" size="md">
-                          Request Proposal
-                        </Button>
+                      <Link href="/#contact">
+                        <Button variant="secondary">Get a free store audit</Button>
                       </Link>
                     </div>
                   </div>
 
-                  {/* Right Column: Key Metrics */}
-                  <div className="lg:col-span-5 bg-white/[0.02] border border-white/[0.06] rounded-2xl p-6 sm:p-8 space-y-6">
-                    <div className="font-mono text-xs text-slate-400 uppercase tracking-wider">
-                      Delivery Benchmarks
-                    </div>
-
-                    <div className="space-y-5">
-                      {service.impactMetrics.map((metric) => (
-                        <div key={metric.label} className="border-b border-white/[0.04] pb-4">
-                          <div className="text-3xl font-bold text-white text-pink-200">
-                            {metric.value}
-                          </div>
-                          <div className="text-xs font-semibold text-slate-200 mt-0.5">
-                            {metric.label}
-                          </div>
-                          <div className="text-[11px] text-slate-400 mt-1">
-                            {metric.detail}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div>
-                      <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider mb-2">
-                        Supported Ecosystem & Tech
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {service.featuredTech.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-[10px] font-mono text-slate-300"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+                  <ul className="space-y-3">
+                    {service.deliverables.slice(0, 4).map((d) => {
+                      const title = typeof d === 'string' ? d : d.title;
+                      return (
+                        <li key={title} className="flex items-start gap-3 text-ink-700">
+                          <Check
+                            className="mt-1 h-5 w-5 shrink-0 text-brand-600"
+                            aria-hidden="true"
+                          />
+                          <span>{title}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
-              </SpotlightCard>
+              </article>
             ))}
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 }

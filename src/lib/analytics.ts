@@ -1,3 +1,5 @@
+import { SITE_URL } from '@/lib/site-config';
+
 /** GTM container supplied for Zinviq. Loaded only after analytics consent is granted. */
 export const GTM_CONTAINER_ID = 'GTM-WNZS3ZJG';
 
@@ -84,14 +86,27 @@ export function loadTawk(): void {
   }
 }
 
-/** Injects OneSignal once using the supplied deferred-init snippet. */
+/** Injects OneSignal once when running on the configured production origin. */
 export function loadOneSignal(): void {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   if (document.querySelector('script[data-onesignal="zinviq"]')) return;
 
+  try {
+    const allowedOrigin = new URL(SITE_URL).origin;
+    if (window.location.origin !== allowedOrigin) {
+      return;
+    }
+  } catch {
+    return;
+  }
+
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   window.OneSignalDeferred.push(async (oneSignal) => {
-    await oneSignal.init({ appId: ONESIGNAL_APP_ID });
+    try {
+      await oneSignal.init({ appId: ONESIGNAL_APP_ID });
+    } catch {
+      // Ignore origin mismatch or browser push blocking without throwing uncaught errors.
+    }
   });
 
   const script = document.createElement('script');

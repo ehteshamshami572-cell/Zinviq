@@ -1,3 +1,4 @@
+import React from 'react';
 import type { Metadata } from 'next';
 import { OG_IMAGE, SITE_URL } from '@/lib/site-config';
 import { serializeJsonLd } from '@/lib/json-ld';
@@ -6,23 +7,32 @@ import { SocialProof } from '@/components/sections/social-proof';
 import { ServicesGrid } from '@/components/sections/services-grid';
 import { ProjectShowcase } from '@/components/sections/project-showcase';
 import { ProcessSection } from '@/components/sections/process-section';
-import { TrustSection } from '@/components/sections/testimonials-section';
 import { FaqSection } from '@/components/sections/faq-section';
 import { ContactSection } from '@/components/sections/contact-section';
 import { FAQS } from '@/constants/faqs-data';
 
+const pageDescription =
+  'Custom Shopify and WordPress builds, technical SEO, and paid ads with fixed-scope quotes and weekly updates. Request a free store audit.';
+
 export const metadata: Metadata = {
-  title: 'Shopify, WordPress, SEO & Growth Agency',
-  description:
-    'Zinviq builds Shopify and WordPress platforms, improves search visibility with technical SEO, and manages paid growth with clear reporting.',
+  title: {
+    absolute: 'Zinviq | Shopify & WordPress Development Agency',
+  },
+  description: pageDescription,
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: 'Zinviq — Shopify, WordPress, SEO & Growth Agency',
-    description: 'Fast builds, technical SEO and measurable paid growth for ambitious brands.',
+    title: 'Zinviq | Shopify & WordPress Development Agency',
+    description: pageDescription,
     url: SITE_URL,
     images: [OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Zinviq | Shopify & WordPress Development Agency',
+    description: pageDescription,
+    images: ['/brand/og-image.png'],
   },
 };
 
@@ -48,7 +58,6 @@ export default function HomePage() {
       <ServicesGrid />
       <ProjectShowcase />
       <ProcessSection />
-      <TrustSection />
       <FaqSection />
       <ContactSection />
     </>

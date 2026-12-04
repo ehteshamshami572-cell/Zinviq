@@ -1,171 +1,127 @@
 import React from 'react';
-import { OG_IMAGE, SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { ArrowUpRight, ShieldCheck, Zap, Terminal, Target, Award, Users } from 'lucide-react';
+import { ShieldCheck, Zap, Target, Check } from 'lucide-react';
+import { OG_IMAGE, SITE_URL } from '@/lib/site-config';
 import { BrandLogo } from '@/components/common/brand-logo';
+import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
-  title: 'Precision in Motion — Digital Engineering Studio',
+  title: 'About Zinviq',
   description:
-    'Discover how Zinviq approaches custom Shopify and WordPress builds, technical SEO and paid growth with measured checks and clear reporting.',
-  keywords: [
-    'About Zinviq',
-    'Digital Engineering Studio',
-    'Shopify Plus Specialists',
-    'WordPress Architects',
-    'Technical SEO Team',
-  ],
+    'How Zinviq approaches custom Shopify and WordPress builds, technical SEO, and paid ads with fixed-scope quotes and weekly updates.',
   alternates: {
     canonical: `${SITE_URL}/about`,
   },
   openGraph: {
-    title: 'About Zinviq — Precision in Motion',
+    title: 'About Zinviq',
     description:
-      'We reject slow templates and bloated plugins. Zinviq engineers web systems and growth workflows with measured checks.',
+      'Custom Shopify and WordPress builds, technical SEO, and paid acquisition with transparent reporting.',
     url: `${SITE_URL}/about`,
     images: [OG_IMAGE],
   },
 };
 
+const PRINCIPLES = [
+  {
+    title: 'Written scope before work',
+    description:
+      'Every project begins with a written specification, timeline, and fixed quote so there are no surprises mid-build.',
+    icon: ShieldCheck,
+  },
+  {
+    title: 'Lean, maintainable code',
+    description:
+      'We avoid heavy page builders and redundant app scripts so your storefront stays fast on mobile and easy for your team to edit.',
+    icon: Zap,
+  },
+  {
+    title: 'Baseline before claims',
+    description:
+      'We record speed, crawlability, and conversion baselines upfront and report against real metrics every week and month.',
+    icon: Target,
+  },
+];
+
 export default function AboutPage() {
-  const VALUES = [
-    {
-      title: 'Precision Over Presumption',
-      desc: 'We never guess. Every layout choice, code refactor, and SEO cluster is backed by empirical data, real user behavior, and Google Search telemetry.',
-      icon: <Terminal className="w-6 h-6 text-pink-200" />,
-    },
-    {
-      title: 'Zero-Bloat Engineering',
-      desc: 'We refuse to install heavy page builders or cheap pre-made themes. Every line of code is custom-crafted for speed, stability, and longevity.',
-      icon: <Zap className="w-6 h-6 text-pink-200" />,
-    },
-    {
-      title: 'True Commercial Incrementality',
-      desc: 'Rankings and traffic only matter if they drive revenue. We align our engineering sprints and paid ad funnels with top-line business growth.',
-      icon: <Target className="w-6 h-6 text-pink-200" />,
-    },
-    {
-      title: 'Radical Transparency',
-      desc: 'No vague monthly agency reports. You receive direct access to the project team, shared analytics dashboards and clear sprint milestone tracking.',
-      icon: <ShieldCheck className="w-6 h-6 text-pink-200" />,
-    },
-  ];
-
   return (
-    <div className="bg-navy-950 pt-36 pb-28 relative overflow-hidden">
-      {/* Top Ambient Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[750px] h-[450px] bg-gradient-to-b from-pink-400/15 via-pink-600/08 to-transparent blur-[130px] rounded-full"
-      />
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        {/* Header */}
-        <div className="max-w-3xl mb-20">
-          <Badge variant="lavender" className="mb-4">
-            Studio Manifesto
-          </Badge>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
-            We Replaced Traditional Agencies with Senior Engineering Precision.
-          </h1>
-          <p className="text-slate-300 mt-5 text-lg leading-relaxed">
-            Founded on the belief that digital commerce shouldn't be held hostage by sluggish templates, fragile plugins, and vanity marketing metrics.
-          </p>
-        </div>
-
-        {/* Brand Origin Story */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24 border-b border-white/[0.06] pb-24">
-          <div className="lg:col-span-7 space-y-6 text-slate-300 text-base sm:text-lg leading-relaxed">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              The Zinviq Standard: "Precision in Motion"
-            </h2>
-            <p>
-              Too many companies receive a recycled template with competing plugins, slow mobile pages and no clear link between design choices and conversion data.
-            </p>
-            <p>
-              <strong className="text-white font-semibold">Zinviq was built to be the antidote.</strong> We are a modern software house combining rigorous computer science disciplines with conversion-rate psychology and data-driven marketing.
-            </p>
-            <p>
-              When we build a Shopify Plus store or an enterprise WordPress platform, we build against agreed Core Web Vitals budgets. When we execute an SEO campaign, we target the exact high-intent queries your buyers use when they have their credit cards out.
+    <>
+      <section className="bg-bg py-section-sm md:py-section-md lg:py-section-lg">
+        <div className="mx-auto max-w-[1200px] px-6 md:px-8">
+          <div className="max-w-3xl">
+            <h1 className="font-heading text-ink-900">
+              Built for speed, clarity, and measurable growth.
+            </h1>
+            <p className="mt-6 max-w-[640px] text-[clamp(1.125rem,1.5vw,1.25rem)] leading-[1.6] text-ink-600">
+              Zinviq builds custom Shopify and WordPress websites, fixes technical SEO, and manages
+              paid acquisition for brands that want dependable execution over agency hype.
             </p>
           </div>
 
-          <div className="lg:col-span-5 bg-navy-900/80 border border-white/[0.08] backdrop-blur-xl p-8 rounded-3xl space-y-6 shadow-2xl">
-            <BrandLogo size="lg" />
-            <div className="border-t border-white/[0.06] pt-6 space-y-4 text-xs font-mono text-slate-300">
-              <div className="flex justify-between">
-                <span className="text-slate-500">HEADQUARTERS</span>
-                <span className="text-white">GLOBAL DISTRIBUTED</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">CORE DISCIPLINES</span>
-                <span className="text-pink-200">SHOPIFY • WORDPRESS • SEO • ADS</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">ENGAGEMENT MODEL</span>
-                <span className="text-emerald-400">MONTHLY REPORTING</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">QUALITY GATE</span>
-                <span className="text-white">PRE-LAUNCH CHECKS</span>
-              </div>
+          <div className="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="space-y-6 text-ink-600">
+              <p>
+                Too many e-commerce and service sites get stuck on bloated themes, conflicting
+                apps, and unclear marketing reports. Every change feels risky because no one owns
+                the whole system.
+              </p>
+              <p>
+                We keep engineering, technical SEO, and paid tracking under one roof. You get a
+                fixed scope before work starts, a staging environment for review, and a direct
+                progress update every week.
+              </p>
+            </div>
+
+            <div className="rounded-card border border-line bg-bg-soft p-8 shadow-card">
+              <BrandLogo variant="light" />
+              <ul className="mt-6 space-y-3 border-t border-line pt-6 text-sm text-ink-700">
+                <li className="flex items-center gap-3">
+                  <Check className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+                  <span>4&ndash;8 week typical custom build</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+                  <span>Fixed-scope quotes upfront</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+                  <span>Weekly staging updates</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Core Principles */}
-        <div className="mb-24">
-          <div className="max-w-2xl mb-12">
-            <Badge variant="royal" className="mb-3">
-              Guiding Ethos
-            </Badge>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Our Core Principles
-            </h2>
+      <section className="bg-bg-soft py-section-sm md:py-section-md lg:py-section-lg">
+        <div className="mx-auto max-w-[1200px] px-6 md:px-8">
+          <div className="mb-12">
+            <h2 className="font-heading text-ink-900">How we work</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {VALUES.map((val) => (
-              <div
-                key={val.title}
-                className="p-8 rounded-3xl border border-white/[0.08] bg-navy-900/80 backdrop-blur-xl space-y-3 hover:border-pink-400/40 transition-colors"
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {PRINCIPLES.map(({ title, description, icon: Icon }) => (
+              <article
+                key={title}
+                className="rounded-card border border-line bg-bg p-8 shadow-card"
               >
-                <div className="p-3 w-fit rounded-xl bg-white/[0.03] border border-white/[0.08] mb-4">
-                  {val.icon}
-                </div>
-                <h3 className="text-xl font-bold text-white">{val.title}</h3>
-                <p className="text-sm text-slate-300 leading-relaxed">{val.desc}</p>
-              </div>
+                <Icon className="h-6 w-6 text-brand-600" aria-hidden="true" />
+                <h3 className="mt-4 font-heading text-ink-900">{title}</h3>
+                <p className="mt-3 text-ink-600">{description}</p>
+              </article>
             ))}
           </div>
-        </div>
 
-        {/* CTA */}
-        <div className="rounded-3xl border border-pink-400/30 bg-gradient-to-r from-pink-400/10 via-pink-600/10 to-transparent p-10 sm:p-14 text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
-            Build With Precision. Scale With Certainty.
-          </h2>
-          <p className="text-slate-300 text-base max-w-2xl mx-auto mb-8">
-            Schedule an introductory consultation with our project team to review your digital roadmap and scope the next steps.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/contact">
-              <Button size="lg" variant="primary">
-                Claim Free Technical Audit
-                <ArrowUpRight className="w-4 h-4 ml-1.5" />
-              </Button>
+          <div className="mt-12 flex flex-wrap items-center gap-4">
+            <Link href="/#contact">
+              <Button variant="primary">Get a free store audit</Button>
             </Link>
             <Link href="/services">
-              <Button size="lg" variant="secondary">
-                View All Services
-              </Button>
+              <Button variant="secondary">Explore services</Button>
             </Link>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

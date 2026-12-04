@@ -35,17 +35,17 @@ export async function sendNotificationEmail(data: ContactFormData): Promise<Emai
         from,
         to: [receiver],
         reply_to: data.email,
-        subject: `[New Lead - ${data.serviceRequired.toUpperCase()}] ${data.name} (${data.websiteUrl || 'No URL'})`,
+        subject: `[New Audit Request - ${data.serviceRequired.toUpperCase()}] ${data.name} (${data.websiteUrl || 'No URL'})`,
         text: `
 Client: ${data.name}
 Email: ${data.email}
 Website: ${data.websiteUrl || 'N/A'}
 Service Requested: ${data.serviceRequired}
-Monthly Budget: ${data.monthlyBudget}
-Business Stage: ${data.currentStage}
+Monthly Budget: ${data.monthlyBudget || 'Not specified'}
+Business Stage: ${data.currentStage || 'Not specified'}
 
-Project Overview & Growth Goals:
-${data.message}
+Notes:
+${data.message || 'No additional notes provided.'}
         `.trim(),
       }),
     });

@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
-import { OG_IMAGE, SITE_URL, SOCIAL_URLS } from '@/lib/site-config';
-import { Inter } from 'next/font/google';
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+import { OG_IMAGE, SITE_URL, SOCIAL_URLS } from '@/lib/site-config';
+import { CONTACT_EMAIL } from '@/lib/contact-config';
 import { serializeJsonLd } from '@/lib/json-ld';
 import { Navbar } from '@/components/common/navbar';
 import { Footer } from '@/components/common/footer';
+import { MobileStickyBar } from '@/components/common/mobile-sticky-bar';
 import { ToastProvider } from '@/components/ui/toast';
-import { WhatsAppButton } from '@/components/common/whatsapp-button';
 import { AnalyticsProvider } from '@/components/analytics/analytics-provider';
 import { CookieConsent } from '@/components/analytics/cookie-consent';
 import { GTM_CONTAINER_ID } from '@/lib/analytics';
@@ -46,33 +47,40 @@ const consentDefaultScript = `
   } catch (e) {}
 `;
 
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  display: 'swap',
+  variable: '--font-jakarta',
+});
+
 const inter = Inter({
   subsets: ['latin'],
+  weight: ['400', '500', '600'],
   display: 'swap',
   variable: '--font-inter',
 });
 
 const siteUrl = SITE_URL;
+const metaDescription =
+  'Custom Shopify and WordPress builds, technical SEO, and paid ads with fixed-scope quotes and weekly updates. Request a free store audit.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Zinviq | Shopify, WordPress, SEO & Growth Agency',
+    default: 'Zinviq | Shopify & WordPress Development Agency',
     template: '%s | Zinviq',
   },
-  description:
-    'Zinviq builds Shopify and WordPress platforms, improves search visibility with technical SEO, and manages paid growth with clear reporting.',
+  description: metaDescription,
   keywords: [
     'Zinviq',
     'Shopify development agency',
     'WordPress development agency',
     'Technical SEO services',
-    'E-commerce growth agency',
-    'Performance digital marketing',
+    'Paid acquisition agency',
   ],
   authors: [{ name: 'Zinviq Digital Technologies' }],
-  creator: 'Zinviq',
-  category: 'Technology',
+  creator: 'Zinviq Digital Technologies',
   applicationName: 'Zinviq',
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
@@ -82,16 +90,15 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: siteUrl,
-    title: 'Zinviq — Shopify, WordPress, SEO & Growth Agency',
-    description:
-      'Fast e-commerce builds, technical SEO that ranks, and paid acquisition built for measurable return.',
+    title: 'Zinviq | Shopify & WordPress Development Agency',
+    description: metaDescription,
     siteName: 'Zinviq',
     images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Zinviq — Precision in Motion',
-    description: 'Shopify, WordPress, technical SEO and performance marketing for ambitious brands.',
+    title: 'Zinviq | Shopify & WordPress Development Agency',
+    description: metaDescription,
     images: ['/brand/og-image.png'],
   },
   robots: {
@@ -105,80 +112,36 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const jsonLd = {
+  const organizationJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'Zinviq',
+    '@type': 'Organization',
+    name: 'Zinviq Digital Technologies',
+    alternateName: 'Zinviq',
     url: siteUrl,
-    logo: `${siteUrl}/brand/logo.svg`,
-    slogan: 'Precision in Motion',
-    description:
-      'Digital engineering and growth agency specializing in Shopify development, WordPress development, technical SEO, and performance marketing.',
-    areaServed: 'Worldwide',
+    logo: `${siteUrl}/brand/og-image.png`,
+    email: CONTACT_EMAIL,
     ...(SOCIAL_URLS.length > 0 ? { sameAs: SOCIAL_URLS } : {}),
-    email: 'growth@zinviq.com',
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'sales',
-      email: 'growth@zinviq.com',
-      availableLanguage: ['English'],
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Core Agency Capabilities',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Shopify Development & CRO',
-            description: 'Custom Shopify Plus builds, Liquid themes, and checkout optimization.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Enterprise WordPress & WooCommerce',
-            description: 'Custom Gutenberg blocks, speed optimization, and secure portals.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Technical SEO',
-            description: 'Site architecture, Core Web Vitals, and high-intent search visibility.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Performance Digital Marketing',
-            description: 'Paid acquisition funnels and retention campaigns with clear reporting.',
-          },
-        },
-      ],
-    },
   };
 
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${plusJakartaSans.variable} ${inter.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: consentDefaultScript }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd) }}
         />
         <meta name="msvalidate.01" content="4D614D444DCD06CD337A566141DB6B07" />
-        <meta name="google-site-verification" content="I1eYWxiXP_atAIp1Wrpg4_ultLkQpugHgUw680FCwSI" />
+        <meta
+          name="google-site-verification"
+          content="I1eYWxiXP_atAIp1Wrpg4_ultLkQpugHgUw680FCwSI"
+        />
       </head>
-      <body className="min-h-screen bg-background text-white font-sans antialiased selection:bg-pink-500/50 selection:text-white">
+      <body className="min-h-screen bg-bg font-sans text-ink-600 antialiased selection:bg-brand-100 selection:text-ink-900">
         <AnalyticsProvider />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-pink-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-control focus:bg-brand-600 focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to content
         </a>
@@ -186,7 +149,7 @@ export default function RootLayout({
           <Navbar />
           <main id="main-content">{children}</main>
           <Footer />
-          <WhatsAppButton />
+          <MobileStickyBar />
         </ToastProvider>
         <CookieConsent />
       </body>

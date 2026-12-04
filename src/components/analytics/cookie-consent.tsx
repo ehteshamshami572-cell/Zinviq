@@ -22,32 +22,34 @@ export function CookieConsent() {
       aria-modal="false"
       aria-labelledby="cookie-consent-title"
       aria-describedby="cookie-consent-description"
-      className="fixed inset-x-0 bottom-0 z-[90] border-t border-white/10 bg-navy-950/95 px-6 py-5 shadow-2xl backdrop-blur-xl"
+      className="fixed inset-x-0 bottom-0 z-[90] border-t border-line bg-bg px-6 py-6 shadow-card-hover"
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-5 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h2 id="cookie-consent-title" className="text-sm font-bold text-white">
+          <h2 id="cookie-consent-title" className="font-heading text-base font-semibold text-ink-900">
             Cookie preferences
           </h2>
-          <p id="cookie-consent-description" className="mt-1 max-w-3xl text-xs leading-relaxed text-slate-300">
-            We use necessary storage for this site to work. With your permission, Google Analytics via
-            Google Tag Manager, the Tawk.to live-chat widget and OneSignal push notifications help us
-            understand enquiries, reply to visitors and send updates. None are loaded unless you choose
-            &ldquo;Accept all&rdquo;. See our{' '}
-            <Link href="/privacy-policy" className="text-pink-200 underline hover:text-pink-100">
-              Privacy &amp; Cookie Policy
+          <p
+            id="cookie-consent-description"
+            className="mt-1 max-w-3xl text-sm leading-relaxed text-ink-600"
+          >
+            We use necessary storage for this site to work. With your permission, Google Analytics
+            via Google Tag Manager, live chat, and push notifications help us understand enquiries
+            and reply to visitors. See our{' '}
+            <Link href="/privacy-policy" className="font-medium text-brand-600 underline hover:text-brand-700">
+              Privacy Policy
             </Link>
             .
           </p>
         </div>
-        <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
           <button
             type="button"
             onClick={() => {
               saveConsent('necessary');
               setVisible(false);
             }}
-            className="rounded-lg border border-white/15 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-pink-400/60 hover:text-pink-200"
+            className="inline-flex h-12 items-center justify-center rounded-control border border-line bg-bg px-6 text-base font-semibold text-ink-900 transition-colors hover:bg-bg-soft"
           >
             Necessary only
           </button>
@@ -57,7 +59,7 @@ export function CookieConsent() {
               saveConsent('all');
               setVisible(false);
             }}
-            className="rounded-lg bg-pink-500 px-4 py-2.5 text-xs font-bold text-navy-950 transition-colors hover:bg-pink-400"
+            className="inline-flex h-12 items-center justify-center rounded-control bg-brand-600 px-6 text-base font-semibold text-white transition-colors hover:bg-brand-700"
           >
             Accept all
           </button>

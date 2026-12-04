@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { Badge } from '@/components/ui/badge';
 import { OG_IMAGE, SITE_URL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
@@ -22,40 +21,49 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="bg-navy-950 pt-36 pb-28 min-h-screen">
-      <div className="max-w-4xl mx-auto px-6">
-        <Badge variant="lavender" className="mb-4">
-          Legal & Compliance
-        </Badge>
-        <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-8">
-          Terms of Engagement
-        </h1>
-        <div className="text-slate-300 text-sm sm:text-base leading-relaxed space-y-6 bg-navy-900/80 border border-white/[0.08] p-8 sm:p-12 rounded-3xl">
-          <p className="font-mono text-xs text-slate-400">
-            LAST UPDATED: NOVEMBER 2026
+    <section className="bg-bg py-section-sm md:py-section-md lg:py-section-lg">
+      <div className="mx-auto max-w-4xl px-6 md:px-8">
+        <h1 className="font-heading text-ink-900">Terms of Engagement</h1>
+        <p className="mt-4 text-sm text-ink-500">Last updated: November 2026</p>
+
+        <div className="mt-8 space-y-6 rounded-card border border-line bg-bg-soft p-8 text-ink-600 md:p-12">
+          <h2 className="font-heading text-xl font-semibold text-ink-900">1. Scope of Services</h2>
+          <p>
+            Zinviq provides Shopify and WordPress development, technical SEO, and paid acquisition
+            services as detailed in agreed Statements of Work (SOW).
           </p>
 
-          <h2 className="text-xl font-bold text-white pt-4">1. Scope of Services</h2>
+          <h2 className="pt-2 font-heading text-xl font-semibold text-ink-900">
+            2. Intellectual Property Ownership
+          </h2>
           <p>
-            Zinviq provides bespoke software engineering, e-commerce development (Shopify, WordPress, WooCommerce), search engine optimization (SEO), and performance digital marketing consulting as detailed in agreed Statements of Work (SOW).
+            Upon full settlement of milestone invoices, ownership of custom themes, custom code,
+            and deliverables produced by Zinviq transfers to the client as set out in the signed
+            agreement.
           </p>
 
-          <h2 className="text-xl font-bold text-white pt-4">2. Intellectual Property Ownership</h2>
+          <h2 className="pt-2 font-heading text-xl font-semibold text-ink-900">
+            3. Performance &amp; Reporting
+          </h2>
           <p>
-            Upon full settlement of milestone invoices, ownership of custom themes, custom codebase, graphic design deliverables, and content produced by Zinviq transfers to the client as set out in the signed agreement.
+            Zinviq commits to professional coding standards, agreed performance budgets, and
+            milestone schedules. Search engine algorithms and ad auction costs remain subject to
+            third-party platform changes.
           </p>
 
-          <h2 className="text-xl font-bold text-white pt-4">3. Performance & Guarantees</h2>
+          <h2 className="pt-2 font-heading text-xl font-semibold text-ink-900">4. Contact</h2>
           <p>
-            Zinviq commits to professional coding practices, agreed performance budgets and milestone schedules. External platform algorithms and auction costs remain subject to third-party policies beyond any single entity's direct control.
-          </p>
-
-          <h2 className="text-xl font-bold text-white pt-4">4. Governing Law</h2>
-          <p>
-            These terms are governed by standard commercial contracts and applicable enterprise laws. For inquiries regarding specific master service agreements, contact <span className="text-pink-200 font-mono">contracts@zinviq.com</span>.
+            For inquiries regarding service agreements, contact{' '}
+            <a
+              href="mailto:contracts@zinviq.com"
+              className="font-medium text-brand-600 underline"
+            >
+              contracts@zinviq.com
+            </a>
+            .
           </p>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
