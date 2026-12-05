@@ -8,7 +8,7 @@ export const OG_IMAGE = {
   url: '/brand/og-image.png',
   width: 1200,
   height: 630,
-  alt: 'Zinviq — Shopify, WordPress, SEO and growth services',
+  alt: 'Zinviq — custom Shopify and WordPress development, technical SEO and paid acquisition',
 } as const;
 
 /** Verified public profiles. Unset values are omitted, never invented. */

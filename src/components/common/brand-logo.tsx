@@ -11,10 +11,14 @@ export function BrandLogo({
   variant = 'light',
   symbolOnly = false,
 }: BrandLogoProps) {
-  const textColor = variant === 'dark' ? 'text-on-dark-heading' : 'text-ink-900';
+  const isDark = variant === 'dark';
+  const textColor = isDark ? 'text-on-dark-heading' : 'text-ink-900';
+  const tileFill = isDark ? '#F7F6F2' : '#101C2C';
+  const stroke = isDark ? '#101C2C' : '#17A995';
+  const dot = isDark ? '#17A995' : '#F7F6F2';
 
   return (
-    <span className={`inline-flex items-center gap-3 select-none ${className}`}>
+    <span className={`inline-flex select-none items-center gap-3 ${className}`}>
       <svg
         width="40"
         height="40"
@@ -24,18 +28,21 @@ export function BrandLogo({
         className="h-10 w-10 shrink-0"
         aria-hidden="true"
       >
-        <rect width="40" height="40" rx="10" fill="#4F46E5" />
+        <rect width="40" height="40" rx="11" fill={tileFill} />
         <path
-          d="M11 12h18L11 28h18"
-          stroke="#FFFFFF"
-          strokeWidth={3.5}
-          strokeLinejoin="miter"
+          d="M11.5 12.5h17L12.5 27.5h16"
+          stroke={stroke}
+          strokeWidth={3.2}
           strokeLinecap="square"
+          strokeLinejoin="miter"
         />
+        <circle cx="28.5" cy="12.5" r="2.2" fill={dot} />
       </svg>
 
       {!symbolOnly && (
-        <span className={`font-heading text-xl font-bold tracking-[-0.02em] ${textColor}`}>
+        <span
+          className={`font-heading text-[1.35rem] font-extrabold leading-none tracking-[-0.045em] ${textColor}`}
+        >
           Zinviq
         </span>
       )}

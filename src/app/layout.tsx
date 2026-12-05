@@ -1,5 +1,6 @@
-import type { Metadata } from 'next';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
+import { Inter, Manrope } from 'next/font/google';
 import './globals.css';
 import { OG_IMAGE, SITE_URL, SOCIAL_URLS } from '@/lib/site-config';
 import { CONTACT_EMAIL } from '@/lib/contact-config';
@@ -47,11 +48,11 @@ const consentDefaultScript = `
   } catch (e) {}
 `;
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ['latin'],
-  weight: ['600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
-  variable: '--font-jakarta',
+  variable: '--font-manrope',
 });
 
 const inter = Inter({
@@ -63,21 +64,21 @@ const inter = Inter({
 
 const siteUrl = SITE_URL;
 const metaDescription =
-  'Custom Shopify and WordPress builds, technical SEO, and paid ads with fixed-scope quotes and weekly updates. Request a free store audit.';
+  'Zinviq designs and builds custom Shopify and WordPress websites, fixes technical SEO, and runs paid acquisition with written scope and clear reporting.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Zinviq | Shopify & WordPress Development Agency',
+    default: 'Zinviq | Shopify & WordPress Development Studio',
     template: '%s | Zinviq',
   },
   description: metaDescription,
   keywords: [
     'Zinviq',
-    'Shopify development agency',
-    'WordPress development agency',
+    'Shopify development studio',
+    'WordPress development studio',
     'Technical SEO services',
-    'Paid acquisition agency',
+    'Paid acquisition studio',
   ],
   authors: [{ name: 'Zinviq Digital Technologies' }],
   creator: 'Zinviq Digital Technologies',
@@ -90,14 +91,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: siteUrl,
-    title: 'Zinviq | Shopify & WordPress Development Agency',
+    title: 'Zinviq | Shopify & WordPress Development Studio',
     description: metaDescription,
     siteName: 'Zinviq',
     images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Zinviq | Shopify & WordPress Development Agency',
+    title: 'Zinviq | Shopify & WordPress Development Studio',
     description: metaDescription,
     images: ['/brand/og-image.png'],
   },
@@ -105,6 +106,13 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  colorScheme: 'light',
+  themeColor: '#f7f6f2',
 };
 
 export default function RootLayout({
@@ -118,15 +126,21 @@ export default function RootLayout({
     name: 'Zinviq Digital Technologies',
     alternateName: 'Zinviq',
     url: siteUrl,
-    logo: `${siteUrl}/brand/og-image.png`,
+    logo: `${siteUrl}/icon.svg`,
     email: CONTACT_EMAIL,
     ...(SOCIAL_URLS.length > 0 ? { sameAs: SOCIAL_URLS } : {}),
   };
 
   return (
-    <html lang="en" className={`${plusJakartaSans.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${manrope.variable} ${inter.variable}`}
+    >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: consentDefaultScript }} />
+        <Script id="consent-default" strategy="beforeInteractive">
+          {consentDefaultScript}
+        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd) }}
@@ -141,7 +155,7 @@ export default function RootLayout({
         <AnalyticsProvider />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-control focus:bg-brand-600 focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-control focus:bg-brand-500 focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink-900"
         >
           Skip to content
         </a>

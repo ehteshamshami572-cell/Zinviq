@@ -1,9 +1,8 @@
 'use client';
 
-import { useRef } from 'react';
 import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { contactFormSchema, ContactFormData } from '@/lib/validations/contact-schema';
+import type { ContactFormData } from '@/lib/validations/contact-schema';
+import { contactResolver } from '@/lib/validations/contact-resolver';
 import { useApiMutation } from './use-api';
 import { useToast } from '@/components/ui/toast';
 import { EVENTS, pushEvent } from '@/lib/analytics';
@@ -35,10 +34,9 @@ function normalizeUrlInput(raw?: string): string {
 
 export function useContactForm() {
   const { addToast } = useToast();
-  const submittedForm = useRef<ContactFormData | null>(null);
 
   const form = useForm<ContactFormData>({
-    resolver: zodResolver(contactFormSchema),
+    resolver: contactResolver,
     defaultValues: getDefaultValues(),
     mode: 'onTouched',
   });
@@ -63,10 +61,11 @@ export function useContactForm() {
     },
     {
       onSuccess: (data) => {
+        const serviceNeeded = form.getValues('serviceRequired') || 'unknown';
         pushEvent(EVENTS.generateLead, {
           value: 1,
           currency: 'USD',
-          service_needed: submittedForm.current?.serviceRequired || 'unknown',
+          service_needed: serviceNeeded,
           form_location: 'contact_section',
         });
         form.reset(getDefaultValues());
@@ -91,7 +90,6 @@ export function useContactForm() {
       ...data,
       websiteUrl: normalizeUrlInput(data.websiteUrl),
     };
-    submittedForm.current = normalized;
     await mutate(normalized);
   });
 

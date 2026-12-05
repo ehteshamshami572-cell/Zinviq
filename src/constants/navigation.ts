@@ -13,22 +13,22 @@ export const MAIN_NAV_LINKS: NavLink[] = [
       {
         label: 'Shopify Development',
         href: '/services/shopify-development',
-        description: 'Custom Liquid themes, headless Hydrogen stores, and checkout CRO.',
+        description: 'Custom Liquid themes, headless Hydrogen builds and checkout improvements.',
       },
       {
         label: 'WordPress Development',
         href: '/services/wordpress-development',
-        description: 'Zero-bloat Gutenberg blocks, ACF architectures, and WooCommerce.',
+        description: 'Lean Gutenberg blocks, ACF structures and WooCommerce builds.',
       },
       {
-        label: 'Search Engine Optimization',
+        label: 'Technical SEO',
         href: '/services/seo',
-        description: 'Technical SEO, Core Web Vitals, and buyer-intent search visibility.',
+        description: 'Crawlability, Core Web Vitals and structured, verifiable search work.',
       },
       {
-        label: 'Digital Marketing & Ads',
+        label: 'Paid Acquisition',
         href: '/services/digital-marketing',
-        description: 'Meta and Google ad funnels with first-party conversion tracking.',
+        description: 'Meta and Google campaigns with consent-aware conversion tracking.',
       },
     ],
   },
@@ -39,23 +39,23 @@ export const MAIN_NAV_LINKS: NavLink[] = [
 
 export const FOOTER_LINKS = {
   services: [
-    { label: 'Shopify Development & CRO', href: '/services/shopify-development' },
-    { label: 'Enterprise WordPress & WooCommerce', href: '/services/wordpress-development' },
-    { label: 'Technical SEO & Google Ranks', href: '/services/seo' },
-    { label: 'Performance Digital Marketing', href: '/services/digital-marketing' },
-    { label: 'Explore All Capabilities', href: '/services' },
+    { label: 'Shopify Development', href: '/services/shopify-development' },
+    { label: 'WordPress & WooCommerce', href: '/services/wordpress-development' },
+    { label: 'Technical SEO', href: '/services/seo' },
+    { label: 'Paid Acquisition', href: '/services/digital-marketing' },
+    { label: 'All services', href: '/services' },
   ],
   company: [
-    { label: 'About Zinviq', href: '/about' },
-    { label: 'Case Studies', href: '/case-studies' },
-    { label: 'Free Technical & SEO Audit', href: '/contact' },
-    { label: 'Privacy Policy', href: '/privacy-policy' },
-    { label: 'Terms of Service', href: '/terms' },
+    { label: 'About the studio', href: '/about' },
+    { label: 'Example engagements', href: '/case-studies' },
+    { label: 'Request a free audit', href: '/contact' },
+    { label: 'Privacy & cookies', href: '/privacy-policy' },
+    { label: 'Terms of engagement', href: '/terms' },
   ],
   caseStudies: [
     { label: 'Shopify rebuild example', href: '/case-studies/aura-luxe-shopify' },
     { label: 'WordPress platform example', href: '/case-studies/novacrest-wordpress-portal' },
-    { label: 'Technical SEO programme example', href: '/case-studies/nordic-biohealth-seo' },
+    { label: 'Technical SEO example', href: '/case-studies/nordic-biohealth-seo' },
     { label: 'Paid acquisition example', href: '/case-studies/veloce-performance-marketing' },
   ],
 };

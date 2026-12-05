@@ -1,15 +1,16 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { OG_IMAGE, SITE_URL } from '@/lib/site-config';
+import { CONTACT_EMAIL } from '@/lib/contact-config';
 
 export const metadata: Metadata = {
   title: 'Terms of Engagement',
   description:
-    'Terms covering Zinviq audit requests, project scoping, delivery milestones and client responsibilities.',
+    'Terms covering Zinviq audit requests, project scoping, payment, delivery milestones, intellectual property and client responsibilities.',
   alternates: { canonical: `${SITE_URL}/terms` },
   openGraph: {
     title: 'Terms of Engagement | Zinviq',
-    description: 'Scope, delivery and engagement terms for Zinviq services.',
+    description: 'Scope, delivery, payment and engagement terms for Zinviq services.',
     url: `${SITE_URL}/terms`,
     images: [OG_IMAGE],
   },
@@ -21,49 +22,114 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <section className="bg-bg py-section-sm md:py-section-md lg:py-section-lg">
-      <div className="mx-auto max-w-4xl px-6 md:px-8">
-        <h1 className="font-heading text-ink-900">Terms of Engagement</h1>
-        <p className="mt-4 text-sm text-ink-500">Last updated: November 2026</p>
-
-        <div className="mt-8 space-y-6 rounded-card border border-line bg-bg-soft p-8 text-ink-600 md:p-12">
-          <h2 className="font-heading text-xl font-semibold text-ink-900">1. Scope of Services</h2>
-          <p>
-            Zinviq provides Shopify and WordPress development, technical SEO, and paid acquisition
-            services as detailed in agreed Statements of Work (SOW).
-          </p>
-
-          <h2 className="pt-2 font-heading text-xl font-semibold text-ink-900">
-            2. Intellectual Property Ownership
-          </h2>
-          <p>
-            Upon full settlement of milestone invoices, ownership of custom themes, custom code,
-            and deliverables produced by Zinviq transfers to the client as set out in the signed
-            agreement.
-          </p>
-
-          <h2 className="pt-2 font-heading text-xl font-semibold text-ink-900">
-            3. Performance &amp; Reporting
-          </h2>
-          <p>
-            Zinviq commits to professional coding standards, agreed performance budgets, and
-            milestone schedules. Search engine algorithms and ad auction costs remain subject to
-            third-party platform changes.
-          </p>
-
-          <h2 className="pt-2 font-heading text-xl font-semibold text-ink-900">4. Contact</h2>
-          <p>
-            For inquiries regarding service agreements, contact{' '}
-            <a
-              href="mailto:contracts@zinviq.com"
-              className="font-medium text-brand-600 underline"
-            >
-              contracts@zinviq.com
-            </a>
-            .
-          </p>
+    <>
+      <section className="border-b border-line bg-bg-soft">
+        <div className="container-page py-14 md:py-20">
+          <p className="eyebrow">Legal</p>
+          <h1 className="mt-4 text-[clamp(2.4rem,5vw,3.8rem)]">Terms of Engagement</h1>
+          <p className="mt-4 text-sm text-ink-500">Last updated: December 2026</p>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className="section bg-bg">
+        <div className="container-page">
+          <div className="legal-prose mx-auto max-w-3xl">
+            <p>
+              These terms describe how Zinviq Digital Technologies (&ldquo;Zinviq&rdquo;,
+              &ldquo;we&rdquo;) quotes and delivers work. A signed proposal or statement
+              of work (&ldquo;SOW&rdquo;) takes precedence over this page where the two
+              differ.
+            </p>
+
+            <h2>1. Audits and enquiries</h2>
+            <p>
+              A free audit is a short, good-faith review of the site you submit. It is
+              not a full technical audit and does not create an obligation to proceed.
+              We may decline a project if we are not a good fit.
+            </p>
+
+            <h2>2. Scope and changes</h2>
+            <p>
+              Every engagement begins with a written scope covering deliverables,
+              milestones, dependencies and assumptions. Work outside that scope is
+              treated as a change request and must be agreed in writing before it starts.
+            </p>
+
+            <h2>3. Fees and payment</h2>
+            <p>
+              Fees, the payment schedule and any late-payment terms are set out in the
+              signed proposal or SOW. Invoices are payable in the currency and by the
+              date stated there. Work may be paused if an invoice is overdue.
+            </p>
+
+            <h2>4. Client responsibilities</h2>
+            <ul>
+              <li>Provide timely access to platforms, accounts and content.</li>
+              <li>Nominate one person who can approve work and give consolidated feedback.</li>
+              <li>Ensure any content, imagery or data you supply is lawful to use.</li>
+              <li>Review staging and milestone deliverables within the agreed window.</li>
+            </ul>
+
+            <h2>5. Revisions and approval</h2>
+            <p>
+              The number of revision rounds is stated in the SOW. Additional rounds or
+              rework caused by a change in direction are scoped and priced separately.
+              Approval of a milestone authorises the next stage.
+            </p>
+
+            <h2>6. Intellectual property</h2>
+            <p>
+              On full payment of the relevant invoices, ownership of custom code and
+              deliverables produced specifically for you transfers as set out in the
+              signed agreement. Third-party assets, plugins, fonts and platform
+              licences remain subject to their own terms.
+            </p>
+
+            <h2>7. Third-party platforms</h2>
+            <p>
+              Shopify, WordPress, Google, Meta and other platforms can change their
+              policies, algorithms, pricing or APIs. We do not control those platforms
+              and cannot guarantee search rankings, ad performance or uninterrupted
+              third-party service.
+            </p>
+
+            <h2>8. Confidentiality</h2>
+            <p>
+              We treat project information, analytics and commercial details as
+              confidential and share them only with team members and processors who need
+              them to deliver the work. We publish client work only with permission.
+            </p>
+
+            <h2>9. Liability</h2>
+            <p>
+              To the extent permitted by law, our liability is limited to the fees paid
+              for the specific engagement giving rise to the claim. We are not liable for
+              indirect or consequential loss, including lost profit or lost data, where
+              that loss was not reasonably foreseeable.
+            </p>
+
+            <h2>10. Termination</h2>
+            <p>
+              Either party may terminate an engagement as set out in the SOW. On
+              termination, you pay for work completed up to that point and we hand over
+              completed deliverables and access that belong to you.
+            </p>
+
+            <h2>11. Governing law</h2>
+            <p>
+              The governing law and dispute-resolution forum are stated in the signed
+              agreement. Nothing on this page removes rights you have under mandatory
+              consumer law.
+            </p>
+
+            <h2>12. Contact</h2>
+            <p>
+              Questions about these terms can be sent to{' '}
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

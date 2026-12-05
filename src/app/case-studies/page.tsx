@@ -1,81 +1,126 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { OG_IMAGE, SITE_URL } from '@/lib/site-config';
 import { PROJECTS_DATA } from '@/constants/projects-data';
 
 export const metadata: Metadata = {
-  title: 'Recent Work',
+  title: 'Example Engagements',
   description:
-    'Illustrative engagement examples across Shopify, WordPress, technical SEO, and paid acquisition.',
+    'Illustrative engagement scenarios across Shopify, WordPress, technical SEO and paid acquisition. Not published client results.',
   alternates: {
     canonical: `${SITE_URL}/case-studies`,
   },
   openGraph: {
-    title: 'Recent Work | Zinviq',
+    title: 'Example Engagements | Zinviq',
     description:
-      'Illustrative Shopify, WordPress, SEO, and paid acquisition engagements showing our delivery approach.',
+      'Illustrative Shopify, WordPress, SEO and paid acquisition scenarios showing our delivery approach.',
     url: `${SITE_URL}/case-studies`,
     images: [OG_IMAGE],
   },
 };
 
+function cleanTitle(title: string) {
+  return title.replace(/\s*\(Illustrative\)/i, '');
+}
+
 export default function CaseStudiesPage() {
   return (
-    <section className="bg-bg py-section-sm md:py-section-md lg:py-section-lg">
-      <div className="mx-auto max-w-[1200px] px-6 md:px-8">
-        <div className="mb-12 max-w-3xl">
-          <h1 className="font-heading text-ink-900">Recent work</h1>
-          <p className="mt-6 max-w-[640px] text-[clamp(1.125rem,1.5vw,1.25rem)] leading-[1.6] text-ink-600">
-            Example engagements showing how we scope, build, and report on Shopify, WordPress,
-            technical SEO, and paid acquisition.
-          </p>
+    <>
+      <section className="relative overflow-hidden bg-bg">
+        <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
+        <div className="container-page relative py-16 md:py-24">
+          <p className="eyebrow">Work</p>
+          <div className="mt-5 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+            <h1 className="max-w-[18ch] text-[clamp(2.6rem,5.2vw,4.4rem)]">
+              Example engagements, clearly labelled.
+            </h1>
+            <p className="max-w-[48ch] text-lead text-ink-600 lg:pb-2">
+              These scenarios show how we scope and deliver projects. They are
+              hypothetical examples, not published client results.
+            </p>
+          </div>
+
+          <div className="mt-10 flex max-w-[70ch] items-start gap-3 rounded-card border border-brand-200 bg-brand-50 p-4 text-sm text-ink-700">
+            <span
+              aria-hidden="true"
+              className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-600"
+            />
+            <p>
+              No client names, logos, testimonials or performance percentages are
+              invented here. Real references are shared during scoping with the
+              client&apos;s permission.
+            </p>
+          </div>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {PROJECTS_DATA.map((project) => (
-            <article
-              key={project.id}
-              className="flex flex-col overflow-hidden rounded-card border border-line bg-bg shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover motion-reduce:hover:translate-y-0"
-            >
-              <div className="aspect-[16/10] border-b border-line bg-bg-soft">
-                <Image
-                  src="/images/project-preview.svg"
-                  alt={`${project.title} preview`}
-                  width={800}
-                  height={500}
-                  unoptimized
-                  className="h-full w-full object-cover"
-                />
-              </div>
-
-              <div className="flex flex-1 flex-col p-6">
-                <h2 className="font-heading text-[1.375rem] font-semibold leading-[1.3] text-ink-900">
-                  {project.title}
-                </h2>
-                <p className="mt-2 text-ink-600">{project.summary}</p>
-
-                <ul className="mb-6 mt-4 flex flex-wrap gap-2">
-                  <li className="rounded-control border border-line bg-bg-soft px-3 py-1 text-sm font-medium text-ink-700">
+      <section className="border-y border-line bg-bg-soft">
+        <div className="container-page py-12 md:py-16">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {PROJECTS_DATA.map((project, index) => (
+              <article
+                key={project.slug}
+                className="group flex flex-col rounded-card border border-line bg-bg p-6 transition-colors hover:border-ink-400 md:p-7"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-brand-700">
                     {project.categoryLabel}
-                  </li>
-                  <li className="rounded-control border border-line bg-bg-soft px-3 py-1 text-sm font-medium text-ink-700">
-                    {project.industry}
-                  </li>
-                </ul>
+                  </span>
+                  <span className="font-heading text-xs font-bold tracking-[0.1em] text-ink-400">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </div>
 
-                <Link
-                  href={`/case-studies/${project.slug}`}
-                  className="mt-auto inline-flex items-center gap-2 font-semibold text-brand-600 underline-offset-4 transition-colors hover:text-brand-700 hover:underline"
-                >
-                  View project <span aria-hidden="true">&rarr;</span>
-                </Link>
-              </div>
-            </article>
-          ))}
+                <h2 className="mt-4 max-w-[20ch] text-[1.4rem] leading-tight">
+                  {cleanTitle(project.title)}
+                </h2>
+                <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-ink-600">
+                  {project.summary}
+                </p>
+
+                <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4">
+                  <span className="inline-flex items-center gap-1.5 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-ink-500">
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+                    Illustrative
+                  </span>
+                  <Link
+                    href={`/case-studies/${project.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-900 transition-colors hover:text-brand-700"
+                    aria-label={`See the approach: illustrative ${cleanTitle(project.title)} engagement`}
+                  >
+                    See the approach
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className="section bg-bg">
+        <div className="container-page">
+          <div className="flex flex-col gap-6 rounded-panel border border-line bg-bg-soft p-8 md:flex-row md:items-center md:justify-between md:p-12">
+            <div>
+              <p className="eyebrow">Your project</p>
+              <h2 className="mt-4 max-w-[24ch]">
+                Want the real version, scoped around your store?
+              </h2>
+            </div>
+            <Link
+              href="/contact"
+              data-cta="get_free_audit"
+              data-cta-location="case_studies_listing"
+              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-control bg-brand-500 px-6 text-base font-semibold text-ink-900 transition-colors hover:bg-brand-400"
+            >
+              Request a free audit
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
